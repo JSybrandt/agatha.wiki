@@ -110,5 +110,7 @@ At this point, we have setup a mongo database, a dask worker cluster, and we cre
 python3 -m agatha.construct ./agatha.conf
 ```
 
+This process begins by downloading the latest MEDLINE distribution from the NLM FTP site into the shared scratch. The, each worker machine begins processing a subset of the distribution files..
+
 [agatha_root]:https://github.com/JSybrandt/AGATHA
 [proto_file]:https://github.com/JSybrandt/agatha/blob/master/agatha/config/config.proto
