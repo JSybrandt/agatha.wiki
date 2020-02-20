@@ -1,1 +1,2 @@
-Welcome to the agatha wiki!
+Thanks for taking the time to look more deeply into Agatha!
+For the adventurous among you, this wiki contains assorted information for advanced users of the system. This is also a work-in-progress, and all guides are likely to change over time. Feel free to leave an issue or reach out if something doesn't make sense or line up. 
