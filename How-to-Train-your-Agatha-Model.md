@@ -100,7 +100,14 @@ sentence_knn { num_neighbors: 25 }
 # Sys defines configurations options for ML models. We don't have GPUs on
 # the small worker nodes typically.
 sys { disable_gpu: true }
+```
 
+# Starting the construction process
+
+At this point, we have setup a mongo database, a dask worker cluster, and we created a configuration file `agatha.conf`. We can now start the construction process on the master machine!
+
+```
+python3 -m agatha.construct ./agatha.conf
 ```
 
 [agatha_root]:https://github.com/JSybrandt/AGATHA
