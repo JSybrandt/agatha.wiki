@@ -7,7 +7,7 @@ Now, we're going to need to define some terms in order to make this guide clear.
 - _Workers_: These are the helper machines that are going to perform the construction tasks. We use dask to handle our distributed processing. When creating the workers, one machine will be marked as the _scheduler_, who's job is to coordinate the other _workers_. Typically, the scheduler is a worker as well.
 - _Shared Scratch_: The workers are going to need a network file system to coordinate intermediate files. We also do a ton of check pointing, which also is going to happen on the shared scratch.
 
-_Note_: Previous versions of this guide included a mongo database for intermediate coordination. This requirement has been removed as of version 2019.03.
+_Note_: Previous versions of this guide included a mongo database for intermediate coordination. This requirement has been removed as of version 2020.03.
 
 # Getting Started On Palmetto
 
