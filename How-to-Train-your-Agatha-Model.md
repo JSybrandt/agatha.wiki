@@ -5,8 +5,9 @@ First things first, make sure you install Agatha following the [README in the ro
 Now, we're going to need to define some terms in order to make this guide clear.
 - _Master_: This is the node that is going to actually run the Agatha construction code. Its job is to submit jobs to the workers.
 - _Workers_: These are the helper machines that are going to perform the construction tasks. We use dask to handle our distributed processing. When creating the workers, one machine will be marked as the _scheduler_, who's job is to coordinate the other _workers_. Typically, the scheduler is a worker as well.
-- _DB_: We use mongo db to help coordinate some auxiliary information during the construction process. This can be run on the _Master_.
 - _Shared Scratch_: The workers are going to need a network file system to coordinate intermediate files. We also do a ton of check pointing, which also is going to happen on the shared scratch.
+
+_Note_: Previous versions of this guide included a mongo database for intermediate coordination. This requirement has been removed as of version 2019.03.
 
 # Getting Started On Palmetto
 
@@ -32,19 +33,6 @@ mkdir agatha
 mkdir agatha/mongo
 ```
 
-At this point, we should startup the intermediate database. This is really easily done with singularity. Remember the hostname of this machine running the database (called `<DB>` later).
-```
-module load singularity
-# this is optional, but improves performance of mongo
-echo "never" >/sys/kernel/mm/transparent_hugepage/enabled
-# Start the mongo database
-cd /scratch4/$USER/agatha/mongo
-singularity run \
-  -B /scratch4/$USER/agatha/mongo:/data/db \
-  docker://mongo \
-    --nojournal
-```
-
 Now we can start the workers. I normally use `dask-ssh` to make this process easier. However, you are going to need to configure your `.bashrc` to make sure that the agatha module is automatically loaded on each worker machine when new connections are made. Once thats setup, from the terminal that is connected to the worker cluster, run the following:
 ```
 dask-ssh --hostfile $PBS_NODEFILE
@@ -64,13 +52,6 @@ cluster {
   shared_scratch: "/scratch4/<USER>/agatha"
   # File path that each machine has individual access to
   local_scratch: "/tmp/agatha_local_scratch"
-}
-# This specifies the mongo intermediate database
-db {
-  # hostname of the mongo database
-  address: "<DB>"
-  # The name of the root collection within our db to use/create
-  name: "agatha"
 }
 # The parser defines the utilities needed to understand raw text
 parser {
