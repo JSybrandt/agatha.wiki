@@ -1,3 +1,5 @@
+_Last edited 2020.04.01_
+
 Our prior work, [Moliere][moliere], performed hypothesis generation through a graph-analytic and topic-modeling approach. Occasionally, we would like to run this same approach using the Agatha topic network. This document describes the way to use the `agatha.query` module to perform topic-model queries, and how to interpret your results.
 
 ## TL;DR
