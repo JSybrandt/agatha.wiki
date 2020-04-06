@@ -1,6 +1,8 @@
-_Last edited 2020.04.01_
+_Last edited 2020-04-06_
 
-Our prior work, [Moliere][moliere], performed hypothesis generation through a graph-analytic and topic-modeling approach. Occasionally, we would like to run this same approach using the Agatha topic network. This document describes the way to use the `agatha.query` module to perform topic-model queries, and how to interpret your results.
+Update [2020-04-06]: Renamed `query` to `topic_query`. 
+
+Our prior work, [Moliere][moliere], performed hypothesis generation through a graph-analytic and topic-modeling approach. Occasionally, we would like to run this same approach using the Agatha topic network. This document describes the way to use the `agatha.topic_query` module to perform topic-model queries, and how to interpret your results.
 
 ## TL;DR
 
@@ -13,12 +15,12 @@ topic_model {
 }
 ```
 
-Look into `agatha/config/config.proto` to get more details on the `QueryConfig` specification.
+Look into `agatha/topic_query/topic_query_config.proto` to get more details on the `TopicQueryConfig` specification.
 
 Now you can run queries using the following syntax:
 
 ```bash
-python3 -m agatha.query query.conf \
+python3 -m agatha.topic_query query.conf \
   --source <source term> \
   --target <target term> \
   --result_path <desired place to put result>
@@ -27,7 +29,7 @@ python3 -m agatha.query query.conf \
 Here is a real-life example of a query:
 
 ```bash
-python3 -m agatha.query configs/query_2020.conf \
+python3 -m agatha.topic_query configs/query_2020.conf \
   --source l:noun:tobacco \
   --target l:noun:cancer \
   --result_path ./tobacco_cancer.pb
@@ -35,13 +37,13 @@ python3 -m agatha.query configs/query_2020.conf \
 
 ## Viewing Results
 
-Once you're done your query, you will have a binary file containing all topic model information. This is stored as a compressed proto format, which should enable easy programmatic access to all the components of the query result. You can view more details on the proto specification at `agatha/query/query.proto`.
+Once you're done your query, you will have a binary file containing all topic model information. This is stored as a compressed proto format, which should enable easy programmatic access to all the components of the query result. You can view more details on the proto specification at `agatha/query/topic_query_result.proto`.
 
 Here's a short python script that would load a proto result file for use:
 
 ```python3
-from agatha.query import query_pb2
-result = query_pb2.TopicQueryResult()
+from agatha.topic_query import topic_query_result_pb2
+result = topic_query_result_pb2.TopicQueryResult()
 with open("<result path>", 'rb') as proto_file:
   result.ParseFromString(proto_file.read())
 ```
