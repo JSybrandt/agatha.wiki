@@ -90,10 +90,10 @@ SENTENCE_TYPE="s"
 
 Just like the Agatha network construction process, the query process also needs many parameters that are specified either through command-line arguments, or through a configuration script. We recommend creating a configuration for the typical query case, omitting only the query term parameters. This way you can have the simplest query interface when running these topic-model queries yourself.
 
-Look into `agatha/config/config.proto` to get more details on the `QueryConfig` specification. Here is a fuller example of a configuration that we actually use on Palmetto.
+Look into `agatha/config/topic_query_config.proto` to get more details on the `TopicQueryConfig` specification. Here is a fuller example of a configuration that we actually use on Palmetto.
 
 ```proto
-# QueryConfig
+# TopicQueryConfig
 
 # source: Omitted
 # target: Omitted
